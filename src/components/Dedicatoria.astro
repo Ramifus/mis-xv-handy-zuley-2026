@@ -1,0 +1,270 @@
+<section class="py-8 px-4 relative overflow-hidden" id="seccion-ded">
+  <!-- Reflejos de luz de bola disco que recorren el fondo -->
+  <div class="luces-disco" aria-hidden="true">
+    <span class="luz-disco" style="--x: 12%; --y: 20%; --c: rgba(255,255,255,0.9); --d: 7s;"></span>
+    <span class="luz-disco" style="--x: 80%; --y: 15%; --c: rgba(244,169,200,0.9); --d: 9s; animation-delay: -2s;"></span>
+    <span class="luz-disco" style="--x: 70%; --y: 70%; --c: rgba(255,255,255,0.85); --d: 8s; animation-delay: -4s;"></span>
+    <span class="luz-disco" style="--x: 20%; --y: 75%; --c: rgba(217,217,225,0.95); --d: 10s; animation-delay: -6s;"></span>
+    <span class="luz-disco" style="--x: 50%; --y: 45%; --c: rgba(244,169,200,0.75); --d: 11s; animation-delay: -3s;"></span>
+  </div>
+
+  <!-- Destellos que titilan alrededor del texto -->
+  <span class="destello-ded" style="top: 30%; left: 6%;" aria-hidden="true">✦</span>
+  <span class="destello-ded" style="top: 40%; right: 7%; animation-delay: 0.7s;" aria-hidden="true">✦</span>
+  <span class="destello-ded" style="top: 62%; left: 10%; animation-delay: 1.4s; font-size: 12px;" aria-hidden="true">✦</span>
+  <span class="destello-ded" style="top: 58%; right: 12%; animation-delay: 2.1s; font-size: 12px;" aria-hidden="true">✦</span>
+
+  <div class="max-w-3xl mx-auto relative z-10">
+
+    <div class="relative flex justify-center mb-3" id="flores-arriba-ded">
+      <!-- Aquí nacen los destellos al aparecer -->
+      <div class="absolute left-1/2 top-1/2 w-0 h-0" id="estallido-ded" aria-hidden="true"></div>
+      <img
+        src="/imagenes/separador.webp"
+        alt="Moño con bola disco decorativo"
+        class="separador-disco w-64 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+      />
+    </div>
+
+    <div class="text-center px-4">
+      <h2
+        class="font-charm text-xl sm:text-xl md:text-2xl text-[#b03a6f] leading-relaxed [text-shadow:0_0_2px_#fff,0_0_12px_rgba(255,255,255,0.9)]"
+        id="texto-ded"
+      >
+        Los sueños se cumplen y hoy uno de los míos se hace realidad. Con la
+        bendición de Dios y el amor de mi familia, te invito a celebrar mis 15
+        años.
+      </h2>
+    </div>
+
+    <div class="flex justify-center mt-3" id="flores-abajo-ded">
+      <img
+        src="/imagenes/separador.webp"
+        alt="Moño con bola disco decorativo"
+        class="separador-disco w-64 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        style="animation-delay: -1.5s;"
+      />
+    </div>
+
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("💐 Iniciando animaciones de dedicatoria...");
+
+    // Estado inicial - Todo oculto
+    // Las flores de arriba se van hacia arriba (-30), el texto y las flores de abajo hacia abajo (+30)
+    gsap.set("#flores-arriba-ded", { opacity: 0, y: -30 });
+    gsap.set("#texto-ded", { opacity: 0, y: 30 });
+    gsap.set("#flores-abajo-ded", { opacity: 0, y: 30 });
+
+    // ScrollTrigger con entrada y salida
+    ScrollTrigger.create({
+      trigger: "#texto-ded",
+      start: "top 100%", // Cuando el trigger toca el borde inferior de la ventana
+      end: "top 20%", // Desaparece cuando el trigger llega al 20% superior de la ventana
+      
+      onEnter: () => {
+        console.log("💐 Dedicatoria apareciendo...");
+        animarEntrada();
+      },
+
+      onLeaveBack: () => {
+        console.log("💐 Dedicatoria desapareciendo...");
+        animarSalida();
+      },
+    });
+
+    // ANIMACIÓN DE ENTRADA (ahora todos al mismo tiempo)
+    function animarEntrada() {
+      const tl = gsap.timeline();
+
+      // INICIAMOS LA ANIMACIÓN DE LA FLOR SUPERIOR
+      tl.to("#flores-arriba-ded", {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+      })
+      // AL MISMO TIEMPO (usando "<") animamos el TEXTO
+      .to("#texto-ded", {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        ease: "power2.out",
+      }, "<") // <-- ¡CLAVE! Esto hace que inicie al mismo tiempo que la animación anterior.
+      // AL MISMO TIEMPO (usando "<") animamos la FLOR INFERIOR
+      .to("#flores-abajo-ded", {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: "power2.out",
+      }, "<"); // <-- ¡CLAVE! Esto hace que inicie al mismo tiempo que la animación anterior.
+
+      // Estallido de destellos desde la bola disco del moño de arriba
+      estallidoDisco();
+    }
+
+    // ESTALLIDO: destellos rosados y plateados que salen de la bola disco
+    function estallidoDisco() {
+      const origen = document.getElementById("estallido-ded");
+      if (!origen) return;
+
+      const colores = ["#ffffff", "#f4a9c8", "#d9d9e1", "#e07aa6"];
+      const total = 14;
+
+      for (let i = 0; i < total; i++) {
+        const chispa = document.createElement("span");
+        const tam = 8 + Math.random() * 10;
+        chispa.innerHTML = `<svg width="${tam}" height="${tam}" viewBox="0 0 24 24" fill="${colores[i % colores.length]}"><path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z"/></svg>`;
+        chispa.style.cssText = `
+          position: absolute; left: 0; top: 0; pointer-events: none;
+          filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(226,110,160,0.7));
+        `;
+        origen.appendChild(chispa);
+
+        const angulo = (i / total) * Math.PI * 2 + Math.random() * 0.4;
+        const distancia = 70 + Math.random() * 90;
+
+        gsap.fromTo(
+          chispa,
+          { x: 0, y: 0, scale: 0, opacity: 1, rotation: 0 },
+          {
+            x: Math.cos(angulo) * distancia,
+            y: Math.sin(angulo) * distancia,
+            scale: 1,
+            rotation: 180,
+            duration: 1.1,
+            ease: "power3.out",
+            delay: 0.3,
+            onComplete: () => {
+              gsap.to(chispa, {
+                opacity: 0,
+                scale: 0.3,
+                duration: 0.6,
+                onComplete: () => chispa.remove(),
+              });
+            },
+          },
+        );
+      }
+    }
+
+    // ANIMACIÓN DE SALIDA (se mantiene secuencial como estaba, desapareciendo de abajo hacia arriba)
+    function animarSalida() {
+      const tl = gsap.timeline();
+
+      // Todo desaparece rápido
+      tl.to("#flores-abajo-ded", {
+        opacity: 0,
+        y: 30,
+        duration: 0.4,
+        ease: "power2.in",
+      })
+      .to("#texto-ded", {
+        opacity: 0,
+        y: 30,
+        duration: 0.4,
+        ease: "power2.in",
+      }, "-=0.3")
+      .to("#flores-arriba-ded", {
+        opacity: 0,
+        y: -30,
+        duration: 0.4,
+        ease: "power2.in",
+      }, "-=0.3");
+    }
+  });
+</script>
+
+<style>
+  /* Moños: quietos, solo su brillo late suave */
+  .separador-disco {
+    animation: brillo-separador 4s ease-in-out infinite;
+  }
+
+  @keyframes brillo-separador {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+    }
+    50% {
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 18px rgba(244, 169, 200, 0.7));
+    }
+  }
+
+  /* Reflejos de la bola disco recorriendo el fondo */
+  .luces-disco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .luz-disco {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--c) 0%, transparent 65%);
+    opacity: 0.55;
+    animation: recorrer-luz var(--d) ease-in-out infinite;
+  }
+
+  @keyframes recorrer-luz {
+    0% {
+      transform: translate(0, 0) scale(0.7);
+      opacity: 0.2;
+    }
+    25% {
+      transform: translate(40px, -25px) scale(1);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translate(-20px, 30px) scale(0.85);
+      opacity: 0.35;
+    }
+    75% {
+      transform: translate(-45px, -15px) scale(1.1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translate(0, 0) scale(0.7);
+      opacity: 0.2;
+    }
+  }
+
+  /* Destellos que titilan alrededor del texto */
+  .destello-ded {
+    position: absolute;
+    z-index: 5;
+    font-size: 16px;
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px rgba(226, 110, 160, 0.85);
+    pointer-events: none;
+    animation: titilar-ded 2.8s ease-in-out infinite;
+  }
+
+  @keyframes titilar-ded {
+    0%,
+    100% {
+      opacity: 0.1;
+      transform: scale(0.5) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1) rotate(45deg);
+    }
+  }
+</style>

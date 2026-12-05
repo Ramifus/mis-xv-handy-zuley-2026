@@ -1,0 +1,309 @@
+---
+import DestellosDisco from "./DestellosDisco.astro";
+// Direccion.astro
+---
+
+<section class="py-8 px-4 relative">
+  <DestellosDisco />
+  <div class="max-w-xl mx-auto text-center relative">
+    <!-- TÍTULO DIRECCIÓN -->
+    <div class="mb-2" id="titulo-direccion">
+      <h2
+        class="font-charm text-2xl md:text-3xl text-[#8f8f9c] font-bold tracking-wide"
+      >
+        RECEPCIÓN SOCIAL
+      </h2>
+    </div>
+    <!-- 🏛️ ICONO DIRECCIÓN CON MARIPOSAS -->
+    <div
+      class="flex justify-center items-center gap-4 md:gap-6 mb-4"
+      id="icono-direccion"
+    >
+      <!-- 🦋 MARIPOSA IZQUIERDA -->
+      <div class="mariposa-flotante flex items-center" id="mariposa-dir-izq">
+        <img
+          src="/imagenes/estrella-plata.svg"
+          alt="Destello plateado"
+          class="w-20 h-20 object-contain"
+        />
+      </div>
+
+      <!-- ICONO CENTRAL -->
+      <img
+        src="/imagenes/direccion.png"
+        alt="Icono de dirección"
+        class="w-24 h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain icono-dorado"
+      />
+
+      <!-- 🦋 MARIPOSA DERECHA -->
+      <div class="mariposa-flotante flex items-center" id="mariposa-dir-der">
+        <img
+          src="/imagenes/estrella-plata.svg"
+          alt="Destello plateado"
+          class="w-20 h-20 object-contain scale-x-[-1]"
+        />
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN DE UBICACIÓN -->
+    <div class="mb-2" id="info-direccion">
+      <!-- Nombre del lugar -->
+      <h3 class="font-charm text-xl md:text-2xl text-[#c2477d] font-bold mb-2">
+        Salón de Eventos <br />Rossy
+      </h3>
+
+      <!-- Dirección -->
+      <p
+        class="font-charm text-lg md:text-xl text-[#c2477d] leading-relaxed mb-3"
+      >
+        Zona Villa Primero de Mayo
+      </p>
+
+      <!-- Hora -->
+      <p class="font-charm text-xl md:text-2xl text-[#c2477d] font-bold">
+        Hora: 18:00
+      </p>
+    </div>
+
+    <!-- BOTÓN VER UBICACIÓN -->
+    <div class="flex justify-center" id="boton-ubicacion">
+      <a
+        href="https://maps.app.goo.gl/m4XDvLm6wHtiQ9Fq9"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="boton-disco">
+          <span class="boton-disco-brillo" aria-hidden="true"></span>
+          <span aria-hidden="true">✦</span>
+          Ver ubicación
+          <span aria-hidden="true">✦</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      // Estado inicial
+      gsap.set("#icono-direccion", { opacity: 0, scale: 0.8 });
+      gsap.set("#titulo-direccion", { opacity: 0, scale: 0.9 });
+      gsap.set("#info-direccion", { opacity: 0, scale: 0.9 });
+      gsap.set("#boton-ubicacion", { opacity: 0, scale: 0.9 });
+      gsap.set("#mariposa-dir-izq", { opacity: 0, x: -30 });
+      gsap.set("#mariposa-dir-der", { opacity: 0, x: 30 });
+
+      // ✨ ANIMACIÓN SIMULTÁNEA - TODO AL MISMO TIEMPO
+      ScrollTrigger.create({
+        trigger: "#icono-direccion",
+        start: "top 85%",
+        end: "top 20%",
+        onEnter: () => {
+          const tl = gsap.timeline();
+
+          // TODO aparece al mismo tiempo
+          tl.to(
+            "#icono-direccion, #mariposa-dir-izq, #mariposa-dir-der, #titulo-direccion, #info-direccion, #boton-ubicacion",
+            {
+              opacity: 1,
+              duration: 1,
+              ease: "power2.out",
+            },
+          )
+            // Animaciones individuales (simultáneas)
+            .to(
+              "#icono-direccion",
+              {
+                scale: 1,
+                duration: 1,
+                ease: "back.out(1.5)",
+              },
+              "<",
+            )
+            .to(
+              "#mariposa-dir-izq",
+              {
+                x: 0,
+                duration: 1,
+                ease: "power2.out",
+              },
+              "<",
+            )
+            .to(
+              "#mariposa-dir-der",
+              {
+                x: 0,
+                duration: 1,
+                ease: "power2.out",
+              },
+              "<",
+            )
+            .to(
+              "#titulo-direccion, #info-direccion, #boton-ubicacion",
+              {
+                scale: 1,
+                duration: 1,
+                ease: "back.out(1.2)",
+              },
+              "<",
+            );
+
+          // 🦋 FLOTADO CONTINUO DE MARIPOSAS (después de aparecer)
+          gsap.to("#mariposa-dir-izq", {
+            y: -15,
+            x: 5,
+            rotation: 5,
+            duration: 3,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            delay: 0.5,
+          });
+
+          gsap.to("#mariposa-dir-der", {
+            y: -15,
+            x: -5,
+            rotation: -5,
+            duration: 3.2,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+            delay: 0.7,
+          });
+        },
+        onLeaveBack: () => {
+          // Salida simultánea
+          const tl = gsap.timeline();
+
+          tl.to(
+            "#icono-direccion, #mariposa-dir-izq, #mariposa-dir-der, #titulo-direccion, #info-direccion, #boton-ubicacion",
+            {
+              opacity: 0,
+              duration: 0.5,
+              ease: "power2.in",
+            },
+          )
+            .to(
+              "#icono-direccion",
+              {
+                scale: 0.8,
+                duration: 0.5,
+                ease: "power2.in",
+              },
+              "<",
+            )
+            .to(
+              "#mariposa-dir-izq",
+              {
+                x: -30,
+                duration: 0.5,
+                ease: "power2.in",
+              },
+              "<",
+            )
+            .to(
+              "#mariposa-dir-der",
+              {
+                x: 30,
+                duration: 0.5,
+                ease: "power2.in",
+              },
+              "<",
+            )
+            .to(
+              "#titulo-direccion, #info-direccion, #boton-ubicacion",
+              {
+                scale: 0.9,
+                duration: 0.5,
+                ease: "power2.in",
+              },
+              "<",
+            );
+        },
+      });
+
+      console.log("📍🦋 Sección de Dirección con mariposas inicializada");
+    });
+  }
+</script>
+
+<style>
+  /* Asegurar que las mariposas tengan un movimiento fluido */
+  .mariposa-flotante {
+    will-change: transform;
+    transition: all 0.3s ease;
+  }
+
+  /* Hover en las mariposas */
+  .mariposa-flotante:hover {
+    transform: scale(1.1) !important;
+    filter: brightness(1.2);
+  }
+
+  /* Filtro que pinta el ícono de rosado */
+  .icono-dorado {
+    filter: brightness(0) saturate(100%) invert(38%) sepia(52%) saturate(1179%) hue-rotate(299deg) brightness(92%) contrast(87%);
+    transition:
+      filter 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* Botón VER UBICACIÓN: rosado con borde plateado y un brillo que lo recorre */
+  .boton-disco {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    padding: 0.8rem 2rem;
+    border-radius: 9999px;
+    background: #c2477d;
+    border: 2px solid #d9d9e1;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.7),
+      0 6px 18px rgba(194, 71, 125, 0.35);
+    color: #ffffff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .boton-disco:hover {
+    transform: scale(1.05);
+  }
+
+  .boton-disco-brillo {
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    );
+    animation: recorrer-boton 3s ease-in-out infinite;
+  }
+
+  @keyframes recorrer-boton {
+    0% {
+      left: -60%;
+    }
+    60%,
+    100% {
+      left: 130%;
+    }
+  }
+</style>

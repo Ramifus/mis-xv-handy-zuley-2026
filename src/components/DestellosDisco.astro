@@ -1,0 +1,99 @@
+---
+// Detalle disco reutilizable: reflejos de luz suaves y estrellitas que titilan.
+// Se coloca dentro de una sección con position: relative.
+const estrella =
+  "M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z";
+
+const luces = [
+  { x: "8%", y: "15%", c: "rgba(255,255,255,0.9)", d: "8s", delay: "0s" },
+  { x: "78%", y: "25%", c: "rgba(244,169,200,0.85)", d: "10s", delay: "-3s" },
+  { x: "60%", y: "75%", c: "rgba(217,217,225,0.95)", d: "9s", delay: "-5s" },
+];
+
+const estrellas = [
+  { top: "6%", left: "5%", size: 14, color: "#ffffff", delay: "0s" },
+  { top: "12%", left: "92%", size: 12, color: "#d9d9e1", delay: "0.9s" },
+  { top: "48%", left: "3%", size: 10, color: "#f4a9c8", delay: "1.7s" },
+  { top: "55%", left: "95%", size: 14, color: "#ffffff", delay: "0.4s" },
+  { top: "90%", left: "10%", size: 12, color: "#d9d9e1", delay: "2.2s" },
+  { top: "88%", left: "88%", size: 10, color: "#f4a9c8", delay: "1.3s" },
+];
+---
+
+<div class="destellos-disco" aria-hidden="true">
+  {luces.map((l) => (
+    <span
+      class="reflejo-disco"
+      style={`left:${l.x};top:${l.y};--c:${l.c};animation-duration:${l.d};animation-delay:${l.delay};`}
+    ></span>
+  ))}
+  {estrellas.map((e) => (
+    <svg
+      class="estrella-disco"
+      viewBox="0 0 24 24"
+      style={`top:${e.top};left:${e.left};width:${e.size}px;height:${e.size}px;color:${e.color};animation-delay:${e.delay};`}
+    >
+      <path d={estrella} fill="currentColor"></path>
+    </svg>
+  ))}
+</div>
+
+<style>
+  .destellos-disco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1; /* detrás del contenido de la sección */
+  }
+
+  /* Reflejos de luz de bola disco que recorren el fondo */
+  .reflejo-disco {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--c) 0%, transparent 65%);
+    opacity: 0.45;
+    animation-name: recorrer-reflejo;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes recorrer-reflejo {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(0.7);
+      opacity: 0.2;
+    }
+    33% {
+      transform: translate(40px, -20px) scale(1);
+      opacity: 0.55;
+    }
+    66% {
+      transform: translate(-30px, 25px) scale(0.9);
+      opacity: 0.4;
+    }
+  }
+
+  /* Estrellitas que titilan sin girar */
+  .estrella-disco {
+    position: absolute;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px #ffffff)
+      drop-shadow(0 0 6px rgba(226, 110, 160, 0.7));
+    animation: titilar-disco 3s ease-in-out infinite;
+  }
+
+  @keyframes titilar-disco {
+    0%,
+    100% {
+      opacity: 0.1;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+</style>

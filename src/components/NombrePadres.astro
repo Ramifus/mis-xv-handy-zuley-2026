@@ -1,0 +1,213 @@
+<!-- Padres.astro -->
+<section class="py-10 relative overflow-hidden">
+  <div class="max-w-5xl mx-auto relative">
+    <!-- Bolas disco izquierda -->
+    <div
+      class="absolute left-0 -top-6 w-14 md:w-[72px] lg:w-24 pointer-events-none"
+      id="adorno-izq"
+    >
+      <img
+        src="/imagenes/costado.webp"
+        alt="Bolas disco decorativas"
+        class="bolas-costado w-full h-auto object-contain"
+      />
+    </div>
+
+    <!-- Contenido central -->
+    <div
+      class="max-w-xl mx-auto text-center relative z-10 px-16 md:px-24 lg:px-32"
+    >
+      <!-- SECCIÓN 1: MIS PADRES -->
+      <div id="seccion-padres" class="relative">
+        <span class="destello-padres" style="top: -6px; left: 4%;" aria-hidden="true">✦</span>
+        <span class="destello-padres" style="bottom: -4px; right: 4%; animation-delay: 1.3s;" aria-hidden="true">✦</span>
+
+        <h2 class="font-cormorant titulo-padres text-xl sm:text-2xl mb-2">
+          Mis Padres
+        </h2>
+
+        <!-- Divisor: línea plateada, puntos y rombo rosado -->
+        <div class="flex items-center justify-center gap-2 mb-3" aria-hidden="true">
+          <span class="linea-padres"></span>
+          <span class="punto-padres"></span>
+          <span class="rombo-padres"></span>
+          <span class="punto-padres"></span>
+          <span class="linea-padres linea-padres-der"></span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-charm text-xl sm:text-2xl nombre-padre">Adriana Aruquipa Bernal</p>
+          <p class="font-charm text-xl sm:text-2xl nombre-padre">Gabriel Martinez Rojas</p>
+        </div>
+      </div>
+
+      <!-- SECCIÓN 2: MIS PADRINOS -->
+      <!-- <div id="seccion-padrinos" class="pt-4">
+        <h2 class="font-cormorant titulo-padres text-xl sm:text-2xl mb-2">
+          Mis Padrinos de 15 Años
+        </h2>
+        <div>
+          <p class="font-charm text-xl sm:text-2xl nombre-padre">Santos Moya Fernández</p>
+          <p class="font-charm text-xl sm:text-2xl nombre-padre">Emily Nina Chire</p>
+        </div>
+      </div> -->
+    </div>
+
+    <!-- Bolas disco derecha -->
+    <div
+      class="absolute right-0 -top-6 w-14 md:w-[72px] lg:w-24 pointer-events-none"
+      id="adorno-der"
+    >
+      <img
+        src="/imagenes/costado.webp"
+        alt="Bolas disco decorativas"
+        class="bolas-costado w-full h-auto object-contain scale-x-[-1]"
+        style="animation-delay: -1.5s;"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      // ESTADO INICIAL - Todo oculto
+      gsap.set("#seccion-padres", { opacity: 0, y: 30 });
+      gsap.set("#adorno-izq", { opacity: 0, x: -30 });
+      gsap.set("#adorno-der", { opacity: 0, x: 30 });
+
+      // SCROLLTRIGGER PARA ACTIVAR LA ANIMACIÓN
+      ScrollTrigger.create({
+        trigger: "#seccion-padres",
+        start: "top 90%",
+        end: "top 20%",
+        onEnter: () => animarSimultaneo(),
+        onLeaveBack: () => ocultarSimultaneo(),
+      });
+
+      // ANIMACIÓN DE ENTRADA - TODO AL MISMO TIEMPO
+      function animarSimultaneo() {
+        const tl = gsap.timeline();
+
+        tl.to("#adorno-izq, #adorno-der, #seccion-padres", {
+          opacity: 1,
+          duration: 1,
+          ease: "power2.out",
+        })
+          .to("#adorno-izq", { x: 0, duration: 1, ease: "power2.out" }, "<")
+          .to("#adorno-der", { x: 0, duration: 1, ease: "power2.out" }, "<")
+          .to("#seccion-padres", { y: 0, duration: 1, ease: "power2.out" }, "<");
+      }
+
+      // ANIMACIÓN DE SALIDA
+      function ocultarSimultaneo() {
+        const tl = gsap.timeline();
+
+        tl.to("#adorno-izq, #adorno-der, #seccion-padres", {
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.in",
+        })
+          .to("#adorno-izq", { x: -30, duration: 0.5, ease: "power2.in" }, "<")
+          .to("#adorno-der", { x: 30, duration: 0.5, ease: "power2.in" }, "<")
+          .to("#seccion-padres", { y: 30, duration: 0.5, ease: "power2.in" }, "<");
+      }
+    });
+  }
+</script>
+
+<style>
+  /* Título: plateado, mayúsculas finas y espaciadas (igual que MIS / AÑOS de la portada) */
+  .titulo-padres {
+    color: #6e6e7c;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+  }
+
+  /* Nombres en rosado con brillo blanco */
+  .nombre-padre {
+    color: #b03a6f;
+    text-shadow:
+      0 0 2px #ffffff,
+      0 0 12px rgba(255, 255, 255, 0.9);
+  }
+
+  /* Divisor */
+  .linea-padres {
+    display: block;
+    flex: 1;
+    max-width: 70px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #b9b9c4);
+  }
+
+  .linea-padres-der {
+    transform: scaleX(-1);
+  }
+
+  .punto-padres {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #b9b9c4;
+  }
+
+  .rombo-padres {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0 3px;
+    background: #e07aa6;
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  }
+
+  /* Bolas disco: quietas, con un destello que late como si les diera la luz */
+  .bolas-costado {
+    animation: destello-bolas 3s ease-in-out infinite;
+  }
+
+  @keyframes destello-bolas {
+    0%,
+    100% {
+      filter: brightness(1) drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+    }
+    50% {
+      filter: brightness(1.12) drop-shadow(0 0 12px rgba(255, 255, 255, 1))
+        drop-shadow(0 0 18px rgba(244, 169, 200, 0.7));
+    }
+  }
+
+  /* Estrellitas que titilan junto al texto */
+  .destello-padres {
+    position: absolute;
+    font-size: 14px;
+    color: #ffffff;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px rgba(226, 110, 160, 0.85);
+    pointer-events: none;
+    animation: titilar-padres 2.8s ease-in-out infinite;
+  }
+
+  @keyframes titilar-padres {
+    0%,
+    100% {
+      opacity: 0.1;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+</style>

@@ -1,0 +1,251 @@
+---
+// Final.astro - Cierre: la quinceañera en la pista de baile, bajo los reflectores
+---
+
+<section class="relative w-full xl:px-40 overflow-hidden" id="seccion-final">
+
+  <!-- ESTRELLAS PLATEADAS FLOTANTES -->
+  <div class="relative w-full h-24 md:h-32 lg:h-40" id="mariposas-final">
+    <div class="absolute left-[10%] top-[20%] mariposa-flotante" id="mariposa-final-1">
+      <img src="/imagenes/estrella-plata.svg" alt="" aria-hidden="true" class="w-10 h-10 md:w-12 md:h-12 object-contain" />
+    </div>
+    <div class="absolute left-[25%] top-[50%] mariposa-flotante" id="mariposa-final-2">
+      <img src="/imagenes/estrella-plata.svg" alt="" aria-hidden="true" class="w-7 h-7 md:w-9 md:h-9 object-contain" />
+    </div>
+    <div class="absolute right-[25%] top-[45%] mariposa-flotante" id="mariposa-final-4">
+      <img src="/imagenes/estrella-plata.svg" alt="" aria-hidden="true" class="w-8 h-8 md:w-10 md:h-10 object-contain" />
+    </div>
+    <div class="absolute right-[10%] top-[25%] mariposa-flotante" id="mariposa-final-5">
+      <img src="/imagenes/estrella-plata.svg" alt="" aria-hidden="true" class="w-10 h-10 md:w-12 md:h-12 object-contain" />
+    </div>
+  </div>
+
+  <!-- ===== ESCENARIO FINAL ===== -->
+  <div class="relative w-full flex flex-col items-center" id="escenario-final">
+
+    <!-- Reflectores que bajan hacia la quinceañera -->
+    <span class="reflector reflector-izq" aria-hidden="true"></span>
+    <span class="reflector reflector-der" aria-hidden="true"></span>
+
+    <!-- Quinceañera con aura -->
+    <div class="relative z-10 w-[52%] max-w-[340px]" id="imagen-quinceañera">
+      <div class="aura-final" aria-hidden="true"></div>
+      <img
+        src="/imagenes/silueta.webp"
+        alt="Quinceañera"
+        class="relative w-full h-auto object-contain"
+      />
+    </div>
+
+    <!-- Pista de baile disco con cuadros de luz -->
+    <div class="pista-contenedor" aria-hidden="true" id="pista-final">
+      <div class="pista-disco">
+        {Array.from({ length: 48 }).map((_, i) => (
+          <span class="baldosa" style={`animation-delay: ${((i * 7) % 12) * 0.25}s;`}></span>
+        ))}
+      </div>
+    </div>
+
+    <!-- Moño con bola disco de cierre -->
+    <div class="relative z-10 -mt-6 mb-10" id="mono-final">
+      <img
+        src="/imagenes/separador.webp"
+        alt="Moño con bola disco"
+        class="w-48 md:w-60 h-auto object-contain mono-final"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (typeof window !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      // ESTADO INICIAL
+      gsap.set("#imagen-quinceañera", { opacity: 0, scale: 0.9, y: 40 });
+      gsap.set("#pista-final", { opacity: 0, scaleX: 0.6 });
+      gsap.set(".reflector", { opacity: 0 });
+      gsap.set("#mono-final", { opacity: 0, y: 20 });
+      gsap.set(".mariposa-flotante", { opacity: 0, scale: 0.5, y: -20 });
+
+      ScrollTrigger.create({
+        trigger: "#seccion-final",
+        start: "top 80%",
+        end: "top 20%",
+        onEnter: () => {
+          const tl = gsap.timeline();
+
+          // Se encienden los reflectores, aparece la pista y luego ella
+          tl.to(".reflector", { opacity: 1, duration: 0.8, ease: "power2.out" }, 0)
+            .to("#pista-final", { opacity: 1, scaleX: 1, duration: 0.9, ease: "power2.out" }, 0.1)
+            .to(
+              "#imagen-quinceañera",
+              { opacity: 1, scale: 1, y: 0, duration: 1, ease: "power3.out" },
+              0.3,
+            )
+            .to("#mono-final", { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 0.6)
+            .to(
+              ".mariposa-flotante",
+              { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "back.out(1.5)", stagger: 0.08 },
+              0,
+            );
+
+          // Estrellas flotando
+          const flotes: [string, number, number, number][] = [
+            ["#mariposa-final-1", -15, 10, 3],
+            ["#mariposa-final-2", -20, -8, 3.5],
+            ["#mariposa-final-4", -12, 12, 3.2],
+            ["#mariposa-final-5", -16, -10, 3.8],
+          ];
+          flotes.forEach(([sel, y, x, d], i) => {
+            gsap.to(sel, {
+              y,
+              x,
+              duration: d,
+              ease: "sine.inOut",
+              yoyo: true,
+              repeat: -1,
+              delay: 0.8 + i * 0.2,
+            });
+          });
+        },
+        onLeaveBack: () => {
+          gsap.set("#imagen-quinceañera", { opacity: 0, scale: 0.9, y: 40 });
+          gsap.set("#pista-final", { opacity: 0, scaleX: 0.6 });
+          gsap.set(".reflector", { opacity: 0 });
+          gsap.set("#mono-final", { opacity: 0, y: 20 });
+          gsap.set(".mariposa-flotante", { opacity: 0, scale: 0.5, y: -20 });
+        },
+      });
+    });
+  }
+</script>
+
+<style>
+  .mariposa-flotante {
+    will-change: transform;
+  }
+
+  /* Reflectores: haces de luz que bajan en diagonal hacia el centro */
+  .reflector {
+    position: absolute;
+    top: -40px;
+    width: 45%;
+    height: 85%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(6px);
+  }
+
+  .reflector-izq {
+    left: 2%;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(244, 169, 200, 0.45) 40%,
+      rgba(244, 169, 200, 0) 75%
+    );
+    clip-path: polygon(0 0, 18% 0, 100% 100%, 55% 100%);
+  }
+
+  .reflector-der {
+    right: 2%;
+    background: linear-gradient(
+      205deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(244, 169, 200, 0.45) 40%,
+      rgba(244, 169, 200, 0) 75%
+    );
+    clip-path: polygon(82% 0, 100% 0, 45% 100%, 0 100%);
+  }
+
+  .reflector::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    animation: latido-luz 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes latido-luz {
+    from {
+      opacity: 0.2;
+    }
+    to {
+      opacity: 0.8;
+    }
+  }
+
+  /* Aura blanca detrás de la quinceañera */
+  .aura-final {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 130%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.4) 35%,
+      rgba(255, 255, 255, 0) 68%
+    );
+    pointer-events: none;
+  }
+
+  /* Pista de baile en perspectiva */
+  .pista-contenedor {
+    position: relative;
+    width: 92%;
+    max-width: 560px;
+    margin-top: -14%;
+    perspective: 420px;
+    z-index: 5;
+  }
+
+  .pista-disco {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    padding: 6px;
+    border-radius: 50%;
+    transform: rotateX(62deg);
+    background: radial-gradient(
+      ellipse,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(244, 169, 200, 0.6) 60%,
+      rgba(244, 169, 200, 0) 100%
+    );
+    -webkit-mask-image: radial-gradient(ellipse, #000 55%, transparent 72%);
+    mask-image: radial-gradient(ellipse, #000 55%, transparent 72%);
+  }
+
+  .baldosa {
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    background: #f4a9c8;
+    animation: baldosa-luz 3s ease-in-out infinite;
+  }
+
+  @keyframes baldosa-luz {
+    0%,
+    100% {
+      background: #f4a9c8;
+      box-shadow: none;
+    }
+    50% {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  /* Moño final con brillo suave */
+  .mono-final {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+  }
+</style>
