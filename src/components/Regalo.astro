@@ -69,9 +69,48 @@
         class="font-charm text-xl md:text-2xl text-[#c2477d] text-center leading-relaxed"
         id="mensaje-qr"
       >
-        Si deseas hacerme un obsequio, puedes sorprenderme con maquillaje o
-        joyas de plata que me encantarán.
+        Su presencia es nuestro mejor regalo. Si desean obsequiarnos algo más,
+        con gusto aceptaremos un detalle mediante QR o en sobres disponibles en
+        el evento
       </p>
+
+      <!-- QR -->
+      <div class="flex flex-col items-center mt-6" id="bloque-qr">
+        <button
+          type="button"
+          class="marco-qr"
+          data-abrir-qr
+          aria-label="Ver el código QR en grande"
+        >
+          <img
+            src="/imagenes/qr2.jpeg"
+            alt="Código QR para el regalo"
+            class="w-48 h-48 md:w-56 md:h-56 object-contain block"
+            loading="lazy"
+          />
+        </button>
+
+        <p class="font-charm text-lg md:text-xl text-[#8f8f9c] font-bold mt-3">
+          Escanea el código
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 mt-4">
+          <button type="button" class="boton-qr" data-abrir-qr>
+            <span class="boton-qr-brillo" aria-hidden="true"></span>
+            <span aria-hidden="true">✦</span>
+            Ver en grande
+          </button>
+          <a
+            href="/imagenes/qr2.jpeg"
+            download="QR-Regalo-XV-Handy-Zuley.jpeg"
+            class="boton-qr boton-qr-plata"
+          >
+            <span class="boton-qr-brillo" aria-hidden="true"></span>
+            <span aria-hidden="true">✦</span>
+            Descargar QR
+          </a>
+        </div>
+      </div>
 
       <!-- DECORACIÓN INFERIOR -->
       <div class="flex justify-center mt-6" id="decoracion-qr">
@@ -85,7 +124,51 @@
       </div>
     </div>
   </div>
+
+  <!-- QR EN GRANDE -->
+  <div id="modal-qr" class="modal-qr" aria-hidden="true">
+    <div class="modal-qr-caja" role="dialog" aria-label="Código QR en grande">
+      <button type="button" class="modal-qr-cerrar" data-cerrar-qr aria-label="Cerrar">✕</button>
+      <img
+        src="/imagenes/qr2.jpeg"
+        alt="Código QR para el regalo"
+        class="w-full h-auto block rounded-xl"
+      />
+      <a
+        href="/imagenes/qr2.jpeg"
+        download="QR-Regalo-XV-Handy-Zuley.jpeg"
+        class="boton-qr mt-5"
+      >
+        <span class="boton-qr-brillo" aria-hidden="true"></span>
+        <span aria-hidden="true">✦</span>
+        Descargar QR
+      </a>
+    </div>
+  </div>
 </section>
+
+<script>
+  // Abrir y cerrar el QR en grande
+  const modalQr = document.getElementById("modal-qr");
+  const abrirQr = () => {
+    modalQr?.classList.add("abierto");
+    modalQr?.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+  const cerrarQr = () => {
+    modalQr?.classList.remove("abierto");
+    modalQr?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+  document.querySelectorAll("[data-abrir-qr]").forEach((b) => b.addEventListener("click", abrirQr));
+  document.querySelectorAll("[data-cerrar-qr]").forEach((b) => b.addEventListener("click", cerrarQr));
+  modalQr?.addEventListener("click", (e) => {
+    if (e.target === modalQr) cerrarQr();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") cerrarQr();
+  });
+</script>
 
 <script>
   import { gsap } from "gsap";
@@ -176,6 +259,132 @@
   /* Puntos decorativos */
   #decoracion-qr > div > div {
     transition: all 0.3s ease;
+  }
+
+  /* Marco del QR: borde rosado con aro plateado */
+  .marco-qr {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 1.25rem;
+    border: 2px solid #e07aa6;
+    box-shadow:
+      0 0 0 4px #ffffff,
+      0 0 0 6px #d9d9e1,
+      0 10px 28px rgba(194, 71, 125, 0.22);
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+  }
+
+  .marco-qr:hover {
+    transform: scale(1.03);
+  }
+
+  /* Botones (mismo estilo que "Ver ubicación") */
+  .boton-qr {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding: 0.65rem 1.4rem;
+    border-radius: 9999px;
+    background: #c2477d;
+    border: 2px solid #d9d9e1;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.7),
+      0 6px 18px rgba(194, 71, 125, 0.35);
+    color: #ffffff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .boton-qr:hover {
+    transform: scale(1.05);
+  }
+
+  .boton-qr-plata {
+    background: #8f8f9c;
+    border-color: #f4a9c8;
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.7),
+      0 6px 18px rgba(143, 143, 156, 0.35);
+  }
+
+  .boton-qr-brillo {
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    animation: recorrer-boton-qr 3s ease-in-out infinite;
+  }
+
+  @keyframes recorrer-boton-qr {
+    0% { left: -60%; }
+    60%, 100% { left: 130%; }
+  }
+
+  /* Ventana del QR en grande */
+  .modal-qr {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: rgba(40, 20, 30, 0.75);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .modal-qr.abierto {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-qr-caja {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+    padding: 1.25rem;
+    background: #ffffff;
+    border-radius: 1.5rem;
+    border: 2px solid #e07aa6;
+    box-shadow: 0 0 0 5px #ffffff, 0 0 0 7px #d9d9e1;
+    transform: scale(0.92);
+    transition: transform 0.3s ease;
+  }
+
+  .modal-qr.abierto .modal-qr-caja {
+    transform: scale(1);
+  }
+
+  .modal-qr-cerrar {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: #c2477d;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   }
 
   /* Mensaje principal con hover sutil */
